@@ -1,0 +1,53 @@
+{% extends 'teveoapp/contenido.html' %}
+{% block content %}
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">TeVeO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'index' %}">Principal</a>
+                </li>
+                  <li class="nav-item">
+                  <a class="nav-link" href="{% url 'camaras' %}">Cámaras</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'configuración' %}">Configuración</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'ayuda' %}">Ayuda</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+    </nav>
+    <div id="camaradyn-info">
+        <a href="{% url 'cámara' cam.camera_id %}">Cámara</a>
+        <p>ID:{{ cam.camera_id}}</p>
+        <p>Nombre:{{ cam.camera_location }}</p>
+        <p>Latitud:{{ cam.lat }}</p>
+        <p>Longitud:{{ cam.lon }}</p>
+    </div>
+    <div hx-get="{% url 'imagen' %}?cam_id={{ cam.camera_id }}" hx-trigger="load, change, every 30s" hx-target='#content'
+             hx-swap="innerHTML"></div>
+    <div id="content"></div>
+    <div></div>
+    <div id="form_button">
+        <button hx-get="{% url 'formulario' %}"
+                hx-target="#form_button"
+                hx-swap="outerHTML"
+                hx-vals='{"camera_id": "{{ cam.camera_id }}"}' hx-boost="false" >
+            Comentar
+        </button>
+    </div>
+    <div hx-get="{% url 'comentario dinámico' %}?cam_id={{ cam.camera_id }}" hx-trigger="load, change, every 30s"
+             hx-target='#comment-container' hx-swap="innerHTML">
+    </div>
+    <div id="comment-container"></div>
+{% endblock %}

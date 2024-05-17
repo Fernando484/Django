@@ -1,0 +1,9 @@
+<form method="POST" action="{% url 'comentario' %}?cam_id={{ camera_id }}">
+
+  {% csrf_token %}
+
+  {{ form }}
+
+  <button type="submit">Enviar</button>
+
+</form>

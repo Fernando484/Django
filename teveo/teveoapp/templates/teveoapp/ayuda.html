@@ -1,0 +1,70 @@
+{% extends 'teveoapp/contenido.html' %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">TeVeO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'index' %}">Principal</a>
+            </li>
+              <li class="nav-item">
+              <a class="nav-link" href="{% url 'camaras' %}">Cámaras</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'configuración' %}">Configuración</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+</nav>
+<div id="ayuda">
+  <h2>Información</h2>
+  <p>Esta página ha sido creada por Fernando Galindo Díaz como proyecto final para la asignatura Servicios y Aplicaciones
+    en Redes de Ordenadores de la URJC durante el curso 2023-2024.</p>
+  <br>
+  <p>En la página se puede encontar los siguientes recusos:</p>
+  <ul>
+    <li>Página principal:
+      <br>
+      <p>La página principal muestra los comentarios realizados en la cámaras oredenados por fecha empezando por los más
+      recientes. Junto a los comentarios se muestra una imagen de la cámara que del comentario en el momento de su
+      publicación</p>
+    </li>
+    <li>Página de cámaras:<br>
+      <p>La página de cámaras consta de una lista con los ficheros XML disponibles para usar. Si pulsa el botón descargar
+      se descargarán a la base de datos de la aplicación y se añadirán a la base de datos aquellos elementos que no estén
+        ya. Debajo de la lista de los ficheros XML se encuentra el listado de cámaras disponible ordenados por el número
+        de comentarios.
+      </p>
+    </li>
+    <li>Página de cada cámara:
+      <br>
+      <p>Muestra información relativa a la cámara. En la parte superior se encuentra un enlace para ir a la cámara
+        dinámica, en la parte inferior se encuentra un enlace para ir a la página para comentar. Justo debajo aparece
+      una lista con todos los comentarios publicados para esa cámara ordenados por fecha con los más recientes primero</p>
+    </li>
+    <li>Página dinámica de cada cámara:
+      <br>
+      <p>Similar a la página de cada cámara pero esta recarga la imagen y los comentarios cada 30 segundos</p>
+    </li>
+    <li>Página de configuración:
+      <br>
+      <p>Permite configurar un nombre de comentador para el navegador en el que se encuentre. También permite configurar
+        el estilo y tamaño de la letra. En esa página también se mostrará un enlace de autorización que permite exportar
+        la configuración a otro navegador copiando la url</p>
+    </li>
+    <li>Página de ayuda:
+      <br>
+      <p>Página con documentación</p>
+    </li>
+  </ul>
+</div>
+{% endblock %}

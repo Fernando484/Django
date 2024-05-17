@@ -1,0 +1,56 @@
+{% extends 'teveoapp/contenido.html' %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">TeVeO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'index' %}">Principal</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'configuración' %}">Configuración</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'ayuda' %}">Ayuda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+</nav>
+    <div id="camaras-datos">
+        <h2>Lista de fuentes de datos disponibles</h2>
+        <ul>
+            <li>Listado 1
+                <form action="" method="POST">
+                <input type="hidden" value="1" name="Lista">
+                <input type="submit" value="Descargar" name="Lista1">
+                </form>
+            </li>
+            <li>Listado 2
+                <form action="" method="POST">
+                    <input type="hidden" value="2" name="Lista">
+                    <input type="submit" value="Descargar" name="Lista2">
+                </form>
+            </li>
+        </ul>
+    </div>
+    <div id="camaras-lista">
+        <h2>Lista de cámaras disponibles</h2>
+        <img class="cam" src="{{ rand_camera.camera_view }}" alt="Imagen de una cámara aleatoria">
+        <ul>
+            {% for camera in cam %}
+                <li>{{ camera.camera_id }} {{ camera.camera_location }} {{ camera.comments_number }}
+                    <a href="{% url 'cámara' camera.camera_id %}">Camara</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'teveoapp/camara.html' %}
+{% block like %}
+<form action="" method="POST">
+        {% csrf_token %}
+       <button type="submit" class="btn btn-danger" name="like">No me gusta</button>
+</form>
+{% endblock %}

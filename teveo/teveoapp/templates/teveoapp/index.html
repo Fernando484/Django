@@ -1,0 +1,51 @@
+{% extends 'teveoapp/contenido.html' %}
+{% load static %}
+{% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">TeVeO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'camaras' %}">Cámaras</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'configuración' %}">Configuración</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'ayuda' %}">Ayuda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+</nav>
+<div id="index">
+    <h2>Comentarios recibidos</h2>
+    <ul>
+        {% for item in comments %}
+        <li>
+            <p><a  href="{% url 'cámara' item.camera_id.camera_id %}">{{ item.camera_id.camera_id }}</a>
+                {{ item.date }} {{ item.user.username }}:{{ item.comment }}</p>
+            <img class="cam" content="image/jpeg" src="{% static item.image %}" alt="Imagen del comentario">
+        </li>
+        {% endfor %}
+    </ul>
+    <nav aria-label="Page navigation example">
+  <ul class="pagination">
+      {% if page_number > 1 %}
+    <li class="page-item"><a class="page-link" href="{% url 'index' %}?page={{ page_number|add:-1 }}">Anterior</a></li>
+      {% endif %}
+      {% if page_number < num_pages %}
+    <li class="page-item"><a class="page-link" href="{% url 'index' %}?page={{ page_number|add:1 }}">Siguiente</a></li>
+      {% endif %}
+  </ul>
+</nav>
+</div>
+
+{% endblock %}

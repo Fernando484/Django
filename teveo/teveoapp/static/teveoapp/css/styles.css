@@ -1,0 +1,27 @@
+img.cam {
+    width: 50%;
+    height: auto;
+}
+
+#header-text{
+    text-align: center;
+    color: white;
+}
+
+body {
+    background-color: white;
+}
+
+.page-header {
+    background-image: url('../banner/banner.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.header-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}

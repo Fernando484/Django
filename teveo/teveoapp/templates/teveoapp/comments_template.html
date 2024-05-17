@@ -1,0 +1,3 @@
+{% for item in comments %}
+    <li><p>{{ item.user.username }}: {{ item.comment }}</p></li>
+{% endfor %}

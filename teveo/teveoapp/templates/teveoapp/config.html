@@ -1,0 +1,85 @@
+{% extends 'teveoapp/contenido.html' %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">TeVeO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'index' %}">Principal</a>
+            </li>
+              <li class="nav-item">
+              <a class="nav-link" href="{% url 'camaras' %}">Cámaras</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'ayuda' %}">Ayuda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+</nav>
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <form method="post" class="user-form">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Enviar">
+      </form>
+      {% block msg %}
+      {% endblock msg %}
+    </div>
+    <div class="col-md-4">
+      <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">
+          Seleccionar tipo de fuente
+        </button>
+        <div class="dropdown-menu">
+          <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="font" value="cursive">
+            <button type="submit" class="btn btn-sm btn-success">cursive</button>
+          </form>
+          <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="font" value="Arial">
+            <button type="submit" class="btn btn-sm btn-success">Arial</button>
+          </form>
+          <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="font" value="sans-serif">
+            <button type="submit" class="btn btn-sm btn-success">sans-serif</button>
+          </form>
+           <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="font" value="Homer Simpson UI">
+            <button type="submit" class="btn btn-sm btn-success">Homer Simpson UI</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <form method="POST" class="font_size_form">
+        {% csrf_token %}
+        {{ form_font_size }}
+        <input type="submit" value="Enviar">
+      </form>
+    </div>
+  </div>
+</div>
+<br>
+<div id="autorización">
+  <p>Tu enlace de autorización: <a href="{% url 'configuración' %}?id={{ user.user_id }}">{% url 'configuración' %}?id={{ user.user_id }}</a></p>
+</div>
+<form method="POST">
+  {% csrf_token %}
+  <input type="submit" name="finish" value="Terminar sesión">
+</form>
+  {% endblock %}
