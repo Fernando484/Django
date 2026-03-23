@@ -55,7 +55,6 @@ def index(request):
     num_comments = Comment.objects.count()
     paginator = Paginator(comments, 10)
     num_pages = paginator.num_pages
-    print(num_pages)
     page_number = request.GET.get('page')
     if page_number:
         if int(page_number) <= 0:
@@ -64,7 +63,6 @@ def index(request):
     else:
         page_number = 1
         page_obj = paginator.get_page(page_number)
-    print(page_number)
     context = {'comments': page_obj, 'num_cameras': num_cameras, 'num_comments': num_comments,
                'user': user, 'page_number': int(page_number), 'num_pages': int(num_pages)}
     response = render(request, 'teveoapp/index.html', context=context)
